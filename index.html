@@ -1,0 +1,609 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#101113">
+
+<title>LessDoom</title>
+
+<style>
+
+:root {
+
+  color-scheme: dark;
+
+  --bg: #101113;
+
+  --panel: #191a1e;
+
+  --muted: #858791;
+
+  --line: #292a30;
+
+  --white: #f5f5f6;
+
+  --accent: #c5b8ed;
+
+}
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: var(--bg);
+
+  color: var(--white);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+}
+
+header {
+
+  padding: 28px 22px 18px;
+
+  position: sticky;
+
+  top: 0;
+
+  background: rgba(16,17,19,.96);
+
+  z-index: 2;
+
+}
+
+.brand {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+}
+
+h1 {
+
+  font-size: 29px;
+
+  letter-spacing: -1.2px;
+
+  margin: 0;
+
+  font-weight: 700;
+
+}
+
+.subtitle {
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+  margin-top: 5px;
+
+  letter-spacing: .5px;
+
+}
+
+.insta {
+
+  border: 1px solid var(--line);
+
+  background: var(--panel);
+
+  color: white;
+
+  padding: 10px 13px;
+
+  border-radius: 22px;
+
+  font-size: 12px;
+
+  text-decoration: none;
+
+}
+
+main { padding: 0 18px 35px; }
+
+.search {
+
+  width: 100%;
+
+  border: 1px solid var(--line);
+
+  background: var(--panel);
+
+  border-radius: 13px;
+
+  padding: 15px 16px;
+
+  color: white;
+
+  font-size: 15px;
+
+  outline: none;
+
+}
+
+.search:focus { border-color: var(--accent); }
+
+.tabs {
+
+  display: flex;
+
+  gap: 23px;
+
+  margin: 24px 2px 17px;
+
+  border-bottom: 1px solid var(--line);
+
+}
+
+.tab {
+
+  background: none;
+
+  border: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+
+  padding: 0 0 13px;
+
+  border-bottom: 2px solid transparent;
+
+}
+
+.tab.active {
+
+  color: white;
+
+  border-color: var(--accent);
+
+}
+
+.section {
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+
+  margin: 21px 3px 9px;
+
+}
+
+.chat {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 14px 3px;
+
+  border-bottom: 1px solid var(--line);
+
+  cursor: pointer;
+
+}
+
+.avatar {
+
+  width: 49px;
+
+  height: 49px;
+
+  border-radius: 50%;
+
+  flex: 0 0 49px;
+
+  display: grid;
+
+  place-items: center;
+
+  background: #302d38;
+
+  color: #e4d9ff;
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+}
+
+.details { flex: 1; min-width: 0; }
+
+.name {
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  margin-bottom: 5px;
+
+}
+
+.preview {
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+}
+
+.meta {
+
+  text-align: right;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  align-self: stretch;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+}
+
+.dot {
+
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+
+  margin-top: 9px;
+
+}
+
+.empty {
+
+  color: var(--muted);
+
+  text-align: center;
+
+  padding: 45px 10px;
+
+  font-size: 14px;
+
+  display: none;
+
+}
+
+.note {
+
+  margin-top: 27px;
+
+  padding: 13px;
+
+  border: 1px solid var(--line);
+
+  border-radius: 12px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.6;
+
+}
+
+.modal {
+
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 5;
+
+  background: var(--bg);
+
+  padding: 25px 22px;
+
+}
+
+.modal.show { display: block; }
+
+.back {
+
+  background: none;
+
+  border: 0;
+
+  color: var(--accent);
+
+  font-size: 15px;
+
+  padding: 8px 0 28px;
+
+}
+
+.modal h2 { font-size: 25px; }
+
+.modal p { color: var(--muted); line-height: 1.7; }
+
+.open-insta {
+
+  display: block;
+
+  text-align: center;
+
+  background: var(--accent);
+
+  color: #17131f;
+
+  text-decoration: none;
+
+  font-weight: 650;
+
+  padding: 15px;
+
+  border-radius: 13px;
+
+  margin-top: 25px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">
+
+    <div>
+
+      <h1>LessDoom</h1>
+
+      <div class="subtitle">JUST YOUR CONVERSATIONS.</div>
+
+    </div>
+
+    <a class="insta" href="https://www.instagram.com/direct/inbox/">
+
+      Instagram ↗
+
+    </a>
+
+  </div>
+
+</header>
+
+<main>
+
+  <input id="search" class="search" type="search"
+
+    placeholder="⌕  Search conversations..." autocomplete="off">
+
+  <nav class="tabs">
+
+    <button class="tab active" data-filter="all">All</button>
+
+    <button class="tab" data-filter="people">People</button>
+
+    <button class="tab" data-filter="groups">Groups</button>
+
+  </nav>
+
+  <div class="section" id="section">Recent conversations</div>
+
+  <div id="chats"></div>
+
+  <div class="empty" id="empty">No conversations found.</div>
+
+  <div class="note">
+
+    PREVIEW VERSION · These are sample conversations, not your
+
+    Instagram inbox. LessDoom does not collect your Instagram
+
+    password or access your private messages.
+
+  </div>
+
+</main>
+
+<div class="modal" id="modal">
+
+  <button class="back" id="back">← Back to inbox</button>
+
+  <h2 id="modalName"></h2>
+
+  <p id="modalInfo"></p>
+
+  <a class="open-insta" href="https://www.instagram.com/direct/inbox/">
+
+    Open Instagram Direct ↗
+
+  </a>
+
+</div>
+
+<script>
+
+const conversations = [
+
+  {name:"Sofia", type:"people", initials:"S", time:"2m",
+
+   message:"See you tomorrow ❤️", unread:true},
+
+  {name:"Weekend plans", type:"groups", initials:"W",
+
+   time:"18m", message:"Anna: What time are we meeting?", unread:true},
+
+  {name:"Eleni", type:"people", initials:"E",
+
+   time:"1h", message:"Sent you a photo", unread:false},
+
+  {name:"The girls", type:"groups", initials:"G",
+
+   time:"3h", message:"Maria: That sounds perfect!", unread:false},
+
+  {name:"Nikos", type:"people", initials:"N",
+
+   time:"Yesterday", message:"Haha exactly 😂", unread:false},
+
+  {name:"Family", type:"groups", initials:"F",
+
+   time:"Yesterday", message:"Mum: Call me when you can", unread:false}
+
+];
+
+let filter = "all";
+
+const chats = document.getElementById("chats");
+
+const search = document.getElementById("search");
+
+const empty = document.getElementById("empty");
+
+function render() {
+
+  const term = search.value.toLowerCase().trim();
+
+  const results = conversations.filter(chat =>
+
+    (filter === "all" || chat.type === filter) &&
+
+    (chat.name.toLowerCase().includes(term) ||
+
+     chat.message.toLowerCase().includes(term))
+
+  );
+
+  chats.innerHTML = "";
+
+  empty.style.display = results.length ? "none" : "block";
+
+  results.forEach(chat => {
+
+    const item = document.createElement("div");
+
+    item.className = "chat";
+
+    item.innerHTML = `
+
+      <div class="avatar">${chat.initials}</div>
+
+      <div class="details">
+
+        <div class="name"></div>
+
+        <div class="preview"></div>
+
+      </div>
+
+      <div class="meta">
+
+        <span>${chat.time}</span>
+
+        ${chat.unread ? '<span class="dot"></span>' : ''}
+
+      </div>`;
+
+    item.querySelector(".name").textContent = chat.name;
+
+    item.querySelector(".preview").textContent = chat.message;
+
+    item.addEventListener("click", () => openChat(chat));
+
+    chats.appendChild(item);
+
+  });
+
+}
+
+function openChat(chat) {
+
+  document.getElementById("modalName").textContent = chat.name;
+
+  document.getElementById("modalInfo").textContent =
+
+    chat.type === "groups"
+
+      ? "Group conversation preview"
+
+      : "Private conversation preview";
+
+  document.getElementById("modal").classList.add("show");
+
+}
+
+document.getElementById("back").addEventListener("click", () =>
+
+  document.getElementById("modal").classList.remove("show")
+
+);
+
+document.querySelectorAll(".tab").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".tab").forEach(tab =>
+
+      tab.classList.remove("active")
+
+    );
+
+    button.classList.add("active");
+
+    filter = button.dataset.filter;
+
+    document.getElementById("section").textContent =
+
+      filter === "all" ? "Recent conversations" :
+
+      filter === "groups" ? "Group conversations" : "Private conversations";
+
+    render();
+
+  });
+
+});
+
+search.addEventListener("input", render);
+
+render();
+
+</script>
+
+</body>
+
+</html>
