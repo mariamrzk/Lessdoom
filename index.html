@@ -7,76 +7,36 @@
 <meta name="theme-color" content="#101113">
 <title>LessDoom</title>
 <style>
-:root{color-scheme:dark;--bg:#101113;--panel:#191a1e;--muted:#858791;--line:#292a30;--white:#f5f5f6;--accent:#c5b8ed}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:30px 22px 20px;position:sticky;top:0;background:rgba(16,17,19,.97);z-index:2}
-.brand{display:flex;align-items:center;justify-content:space-between}
-h1{font-size:30px;letter-spacing:-1.2px;margin:0;font-weight:700}
-.subtitle{color:var(--muted);font-size:11px;margin-top:5px;letter-spacing:1px}
-.insta{border:1px solid var(--line);background:var(--panel);color:white;padding:10px 13px;border-radius:22px;font-size:12px;text-decoration:none}
-main{padding:0 20px 36px}
-.search{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:15px 16px;color:white;font-size:15px;outline:none;margin-top:8px}
-.search:focus{border-color:var(--accent)}
-.section{color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin:26px 2px 9px}
-.chat{display:flex;align-items:center;gap:12px;padding:17px 3px;border-bottom:1px solid var(--line);cursor:pointer}
-.chat:active{opacity:.7}
-.symbol{width:38px;height:38px;border-radius:12px;flex:0 0 38px;display:grid;place-items:center;background:#24232b;color:#ded4fa;font-size:16px}
-.details{flex:1;min-width:0}
-.name-line{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-.name{font-size:15px;font-weight:600}
-.kind{font-size:9px;letter-spacing:.8px;color:var(--accent);border:1px solid #494154;border-radius:5px;padding:3px 5px}
-.preview{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{color:var(--muted);font-size:11px;align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:8px}
-.empty{color:var(--muted);text-align:center;padding:45px 10px;font-size:14px;display:none}
-.note{margin-top:27px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px;line-height:1.6}
-.modal{display:none;position:fixed;inset:0;z-index:5;background:var(--bg);padding:25px 22px}
-.modal.show{display:block}
-.back{background:none;border:0;color:var(--accent);font-size:15px;padding:8px 0 28px}
-.modal h2{font-size:25px}
-.modal p{color:var(--muted);line-height:1.7}
-.open-insta{display:block;text-align:center;background:var(--accent);color:#17131f;text-decoration:none;font-weight:650;padding:15px;border-radius:13px;margin-top:25px}
+html,body{margin:0;width:100%;height:100%;background:#101113;color:#f5f5f6;font-family:-apple-system,sans-serif}
+header{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#101113;border-bottom:1px solid #292a30}
+h1{font-size:23px;margin:0;letter-spacing:-1px}
+a{color:#c5b8ed;text-decoration:none;font-size:13px}
+main{height:calc(100% - 64px);position:relative}
+iframe{width:100%;height:100%;border:0;background:#fff}
+#fallback{display:none;padding:30px 22px;text-align:center;line-height:1.6;color:#aaa}
+#fallback a{display:inline-block;margin-top:18px;padding:13px 20px;background:#c5b8ed;color:#17131f;border-radius:12px;font-weight:600}
 </style>
 </head>
 <body>
-<header><div class="brand"><div><h1>LessDoom</h1><div class="subtitle">JUST YOUR CONVERSATIONS.</div></div><a class="insta" href="https://www.instagram.com/direct/inbox/">Instagram ↗</a></div></header>
+<header>
+<h1>LessDoom</h1>
+<a href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Open Instagram ↗</a>
+</header>
 <main>
-<input id="search" class="search" type="search" placeholder="⌕  Search conversations..." autocomplete="off">
-<div class="section">Recent conversations · newest first</div>
-<div id="chats"></div>
-<div class="empty" id="empty">No conversations found.</div>
-<div class="note">PREVIEW VERSION · These are sample conversations, not your Instagram inbox. LessDoom does not collect your Instagram password or access your private messages.</div>
+<iframe id="inbox" src="https://www.instagram.com/direct/inbox/" title="Instagram Direct"></iframe>
+<div id="fallback">
+<h2>Instagram blocked the embedded inbox</h2>
+<p>Instagram may not allow its inbox to appear inside another website. You can still open your real conversations directly.</p>
+<a href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Open Instagram Direct ↗</a>
+</div>
 </main>
-<div class="modal" id="modal"><button class="back" id="back">← Back to inbox</button><h2 id="modalName"></h2><p id="modalInfo"></p><a class="open-insta" href="https://www.instagram.com/direct/inbox/">Open Instagram Direct ↗</a></div>
 <script>
-const conversations=[
-{name:"Sofia",type:"people",symbol:"○",time:"2m",minutes:2,message:"See you tomorrow ❤️",unread:true},
-{name:"Weekend plans",type:"groups",symbol:"◎",time:"18m",minutes:18,message:"Anna: What time are we meeting?",unread:true},
-{name:"Eleni",type:"people",symbol:"○",time:"1h",minutes:60,message:"Sent you a photo",unread:false},
-{name:"The girls",type:"groups",symbol:"◎",time:"3h",minutes:180,message:"Maria: That sounds perfect!",unread:false},
-{name:"Nikos",type:"people",symbol:"○",time:"Yesterday",minutes:1440,message:"Haha exactly 😂",unread:false},
-{name:"Family",type:"groups",symbol:"◎",time:"Yesterday",minutes:1500,message:"Mum: Call me when you can",unread:false}
-];
-const chats=document.getElementById("chats"),search=document.getElementById("search"),empty=document.getElementById("empty");
-function render(){
- const term=search.value.toLowerCase().trim();
- const results=conversations.filter(c=>c.name.toLowerCase().includes(term)||c.message.toLowerCase().includes(term)).sort((a,b)=>a.minutes-b.minutes);
- chats.innerHTML="";empty.style.display=results.length?"none":"block";
- results.forEach(chat=>{
-  const item=document.createElement("div");item.className="chat";
-  item.innerHTML='<div class="symbol">'+chat.symbol+'</div><div class="details"><div class="name-line"><span class="name"></span>'+(chat.type==="groups"?'<span class="kind">GROUP</span>':'')+'</div><div class="preview"></div></div><div class="meta"><span></span>'+(chat.unread?'<span class="dot"></span>':'')+'</div>';
-  item.querySelector(".name").textContent=chat.name;item.querySelector(".preview").textContent=chat.message;item.querySelector(".meta span").textContent=chat.time;
-  item.addEventListener("click",()=>openChat(chat));chats.appendChild(item);
- });
-}
-function openChat(chat){
- document.getElementById("modalName").textContent=chat.name;
- document.getElementById("modalInfo").textContent=chat.type==="groups"?"Group conversation preview · sample only":"Private conversation preview · sample only";
- document.getElementById("modal").classList.add("show");
-}
-document.getElementById("back").addEventListener("click",()=>document.getElementById("modal").classList.remove("show"));
-search.addEventListener("input",render);render();
+const frame=document.getElementById("inbox");
+frame.addEventListener("error",()=>{
+ frame.style.display="none";
+ document.getElementById("fallback").style.display="block";
+});
 </script>
 </body>
 </html>
